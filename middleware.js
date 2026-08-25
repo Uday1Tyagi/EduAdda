@@ -18,7 +18,7 @@ export async function middleware(request) {
 
   // Protect all admin pages
   if (pathname.startsWith("/admin")) {
-    const token = request.cookies.get("token")?.value;
+const token = request.cookies.get("adminToken")?.value;
 
     // No token
     if (!token) {
@@ -36,7 +36,7 @@ export async function middleware(request) {
       );
 
       // Remove invalid token
-      response.cookies.delete("token");
+response.cookies.delete("adminToken");
 
       return response;
     }
