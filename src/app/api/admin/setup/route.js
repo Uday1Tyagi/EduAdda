@@ -8,21 +8,24 @@ export async function GET() {
   try {
     await connectDB();
 
-    const exists = await Admin.findOne({
-      email: process.env.ADMIN_EMAIL,
-    });
-
-    if (exists) {
-      return NextResponse.json({
-        success: false,
-        message: "Admin already exists",
-      });
-    }
-
     const hashedPassword = await bcrypt.hash(
       process.env.ADMIN_PASSWORD,
       12
     );
+
+    const admin = await Admin.findOne({
+      email: process.env.ADMIN_EMAIL,
+    });
+
+    if (admin) {
+      admin.password = hashedPassword;
+      await admin.save();
+
+      return NextResponse.json({
+        success: true,
+        message: "Admin password updated successfully",
+      });
+    }
 
     await Admin.create({
       email: process.env.ADMIN_EMAIL,
