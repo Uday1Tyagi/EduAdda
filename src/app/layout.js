@@ -48,6 +48,10 @@ export const metadata = {
   creator: "EduAdda",
   publisher: "EduAdda",
 
+  verification: {
+    google: "hHRahbFP0POtqWr42a8tDCq_8BIHKtHRxKcRYnskh20",
+  },
+
   alternates: {
     canonical: "/",
   },
